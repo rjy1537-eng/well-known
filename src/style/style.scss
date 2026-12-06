@@ -1,0 +1,3 @@
+// Tailwind 로 표현하기 어려운 레거시·복잡 스타일만 둔다. layout 에서 globals.css 보다 먼저 import 한다.
+@use "base";
+@use "contents";

@@ -1,0 +1,36 @@
+# PR 자동 리뷰 (pr-agent, 한국어). 시크릿 ANTHROPIC_KEY 를 저장소에 등록해야 동작한다.
+# 댓글 명령(/review, /ask, /improve)은 OWNER · MEMBER · COLLABORATOR 만 허용한다.
+name: PR Agent
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  pr_agent:
+    if: >-
+      github.event.sender.type != 'Bot' &&
+      (github.event_name == 'pull_request' ||
+       (github.event.issue.pull_request &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)))
+    runs-on: ubuntu-latest
+    steps:
+      # 키를 받는 액션이라 태그가 아니라 커밋 SHA 로 고정한다 (v0.51.0, 2026-12-07 확인).
+      - name: PR Agent
+        uses: the-pr-agent/pr-agent@e34269a5faca6de7c5ef29b0a8eee417ee3019d0
+        env:
+          ANTHROPIC.KEY: ${{ secrets.ANTHROPIC_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          config.model: "anthropic/claude-opus-5-5"
+          config.fallback_models: '["anthropic/claude-opus-5-5"]'
+          config.response_language: "ko-KR"
+          github_action_config.auto_review: "true"
+          github_action_config.auto_describe: "true"
+          github_action_config.auto_improve: "true"

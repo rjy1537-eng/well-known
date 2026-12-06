@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* 디자인 토큰 — DESIGN.md 가 이 이름을 가리킨다. 색은 여기서만 정의한다.
+   브랜드 색은 레거시 kspia.net 2018 리뉴얼 CSS(built_201805)에서 가져왔다. */
+:root {
+  --background: #f6f8fa;
+  --surface: #ffffff;
+  --foreground: #1c2530;
+  --muted: #5f6b78;
+  --line: #e1e6ec;
+  --brand: #008ad5;
+  --brand-strong: #003c56;
+  --brand-soft: #e6f4fb;
+  --danger: #c8372d;
+  --danger-soft: #fdeceb;
+  --success: #2f7d5b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #11161c;
+    --surface: #182028;
+    --foreground: #e4e9ee;
+    --muted: #9aa6b2;
+    --line: #2a3540;
+    --brand: #3aa9e6;
+    --brand-strong: #a8dcf7;
+    --brand-soft: #14303f;
+    --danger: #ef7b72;
+    --danger-soft: #3a2222;
+    --success: #6cc59c;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
