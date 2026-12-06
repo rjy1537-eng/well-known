@@ -1,0 +1,10 @@
+// 전역 기본값. 색은 globals.css 토큰(var(--*))만 쓴다.
+html {
+  -webkit-text-size-adjust: 100%;
+  word-break: keep-all; // 한국어 줄바꿈을 단어 단위로
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}

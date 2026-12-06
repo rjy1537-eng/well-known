@@ -30,9 +30,21 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# local env files
-.env*.local
-.env
+# env files — .env.example 만 커밋한다
+.env*
+!.env.example
+
+# prisma generated client
+/src/generated/
+
+# AI 도구 산출물
+graphify-out/
+.worktrees/
+.claude/worktrees/
+.claude/settings.local.json
+
+# uploads (로컬 개발)
+/uploads/
 
 # vercel
 .vercel

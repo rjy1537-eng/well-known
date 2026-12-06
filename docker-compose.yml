@@ -1,0 +1,17 @@
+# 서버 배포용. 앱은 외부 MariaDB 에 붙는다 (그래서 network_mode: host).
+# 롤백: IMAGE_TAG=<이전 빌드번호> docker compose up -d
+# 로컬 DB 는 docker-compose.local.yml 을 쓴다.
+services:
+  app:
+    image: well-known:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      args:
+        PORT: ${APP_PORT:-3000}
+    network_mode: host
+    env_file: .env.${APP_ENV:-development}
+    environment:
+      PORT: ${APP_PORT:-3000}
+    volumes:
+      - ${APP_ROOT:-.}/uploads_data:/data/uploads
+    restart: unless-stopped
